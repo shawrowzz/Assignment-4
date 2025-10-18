@@ -1,0 +1,67 @@
+﻿@WebServiceLayer_HostAddress = http://localhost:5001
+
+### Get all categories
+GET {{WebServiceLayer_HostAddress}}/api/categories
+Accept: application/json
+
+###
+
+### Get single category by ID
+GET {{WebServiceLayer_HostAddress}}/api/categories/1
+Accept: application/json
+
+###
+
+### Create new category
+POST {{WebServiceLayer_HostAddress}}/api/categories
+Accept: application/json
+Content-Type: application/json
+
+{
+  "name": "Test Category",
+  "description": "This is a test category"
+}
+
+###
+
+### Update category
+PUT {{WebServiceLayer_HostAddress}}/api/categories/9
+Accept: application/json
+Content-Type: application/json
+
+{
+  "name": "Updated Category",
+  "description": "This category has been updated"
+}
+
+###
+
+### Delete category
+DELETE {{WebServiceLayer_HostAddress}}/api/categories/9
+Accept: application/json
+
+###
+
+### Get single product by ID
+GET {{WebServiceLayer_HostAddress}}/api/products/1
+Accept: application/json
+
+###
+
+### Get products by category ID
+GET {{WebServiceLayer_HostAddress}}/api/products/category/1
+Accept: application/json
+
+###
+
+### Get products by name substring (query parameter)
+GET {{WebServiceLayer_HostAddress}}/api/products?name=em
+Accept: application/json
+
+###
+
+### Get products by name substring (route parameter)
+GET {{WebServiceLayer_HostAddress}}/api/products/name/em
+Accept: application/json
+
+###
