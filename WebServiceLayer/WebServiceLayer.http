@@ -25,13 +25,13 @@ Content-Type: application/json
 ###
 
 ### Update category
-PUT {{WebServiceLayer_HostAddress}}/api/categories/9
+PUT {{WebServiceLayer_HostAddress}}/categories/123
 Accept: application/json
 Content-Type: application/json
 
 {
-  "name": " Updated Category",
-  "description": "This category has been updated"
+    "name": "Updated Category",
+    "description": "This category has been updated"
 }
 
 ###

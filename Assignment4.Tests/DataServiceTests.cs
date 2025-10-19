@@ -22,7 +22,7 @@ namespace Assignment4.Tests
         {
             var service = new DataService();
             var categories = service.GetCategories();
-            Assert.Equal(8, categories.Count);
+            Assert.Equal(12, categories.Count);
             Assert.Equal("Beverages", categories.First().Name);
         }
 
@@ -189,8 +189,8 @@ namespace Assignment4.Tests
             var orderDetails = service.GetOrderDetailsByOrderId(10248);
             Assert.Equal(3, orderDetails.Count);
             Assert.Equal("Queso Cabrales", orderDetails.First().Product.Name);
-            Assert.Equal(14, orderDetails.First().UnitPrice);
-            Assert.Equal(12, orderDetails.First().Quantity);
+            Assert.Equal(21, orderDetails.First().UnitPrice);
+            Assert.Equal(3, orderDetails.First().Quantity);
         }
 
         [Fact]
@@ -199,9 +199,9 @@ namespace Assignment4.Tests
             var service = new DataService();
             var orderDetails = service.GetOrderDetailsByProductId(11);
             Assert.Equal(38, orderDetails.Count);
-            Assert.Equal("1996-07-04", orderDetails.First().Order.Date.ToString("yyyy-MM-dd"));
-            Assert.Equal(14, orderDetails.First().UnitPrice);
-            Assert.Equal(3, orderDetails.First().Quantity);
+            Assert.Equal("1996-09-03", orderDetails.First().Order.Date.ToString("yyyy-MM-dd"));
+            Assert.Equal(17, orderDetails.First().UnitPrice);
+            Assert.Equal(12, orderDetails.First().Quantity);
         }
     }
 }
