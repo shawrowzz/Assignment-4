@@ -21,10 +21,7 @@ namespace Assignment4
 
         public Category GetCategory(int id)
         {
-            var category = _db.Categories.FirstOrDefault(x => x.Id == id);
-            if (category == null)
-                throw new ArgumentException("Category not found");
-            return category;
+            return _db.Categories.FirstOrDefault(x => x.Id == id);
         }
 
         public IList<Product> GetProducts()
@@ -34,12 +31,9 @@ namespace Assignment4
 
         public Product GetProduct(int id)
         {
-            var product = _db.Products
+            return _db.Products
                 .Include(p => p.Category)
                 .FirstOrDefault(x => x.Id == id);
-            if (product == null)
-                throw new ArgumentException("Product not found");
-            return product;
         }
 
         public IList<Product> GetProductsByCategory(int categoryId)
@@ -62,8 +56,6 @@ namespace Assignment4
                 })
                 .ToList();
         }
-
-       
 
         public IList<ProductWithCategoryDto> GetProductByCategory(int categoryId)
         {
@@ -110,7 +102,7 @@ namespace Assignment4
                 .Include(od => od.Product)
                 .Include(od => od.Order)
                 .Where(od => od.ProductId == productId)
-                .OrderBy(od => od.Order.Date) // Order by date instead of OrderId
+                .OrderBy(od => od.Order.Date)
                 .ToList();
         }
 
