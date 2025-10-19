@@ -30,7 +30,7 @@ Accept: application/json
 Content-Type: application/json
 
 {
-  "name": "Updated Category",
+  "name": " Updated Category",
   "description": "This category has been updated"
 }
 

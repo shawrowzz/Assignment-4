@@ -21,7 +21,10 @@ namespace Assignment4
 
         public Category GetCategory(int id)
         {
-            return _db.Categories.FirstOrDefault(x => x.Id == id) ?? throw new ArgumentException("Category not found");
+            var category = _db.Categories.FirstOrDefault(x => x.Id == id);
+            if (category == null)
+                throw new ArgumentException("Category not found");
+            return category;
         }
 
         public IList<Product> GetProducts()
@@ -31,9 +34,12 @@ namespace Assignment4
 
         public Product GetProduct(int id)
         {
-            return _db.Products
+            var product = _db.Products
                 .Include(p => p.Category)
-                .FirstOrDefault(x => x.Id == id) ?? throw new ArgumentException("Product not found");
+                .FirstOrDefault(x => x.Id == id);
+            if (product == null)
+                throw new ArgumentException("Product not found");
+            return product;
         }
 
         public IList<Product> GetProductsByCategory(int categoryId)
@@ -44,7 +50,7 @@ namespace Assignment4
                 .ToList();
         }
 
-        public IList<ProductSearchModel> GetProductsByName(string search)
+        public IList<ProductSearchModel> GetProductByName(string search)
         {
             return _db.Products
                 .Include(p => p.Category)
@@ -56,6 +62,8 @@ namespace Assignment4
                 })
                 .ToList();
         }
+
+       
 
         public IList<ProductWithCategoryDto> GetProductByCategory(int categoryId)
         {
@@ -80,7 +88,7 @@ namespace Assignment4
                 .Include(o => o.OrderDetails)
                 .ThenInclude(od => od.Product)
                 .ThenInclude(p => p.Category)
-                .FirstOrDefault(o => o.Id == orderId) ?? throw new ArgumentException("Order not found");
+                .FirstOrDefault(o => o.Id == orderId);
         }
 
         public IList<Order> GetOrders()
@@ -102,7 +110,7 @@ namespace Assignment4
                 .Include(od => od.Product)
                 .Include(od => od.Order)
                 .Where(od => od.ProductId == productId)
-                .OrderBy(od => od.OrderId)
+                .OrderBy(od => od.Order.Date) // Order by date instead of OrderId
                 .ToList();
         }
 

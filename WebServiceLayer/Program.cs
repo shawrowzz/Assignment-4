@@ -2,6 +2,8 @@ using Assignment4;
 
 namespace WebServiceLayer;
 
+using Assignment4;
+
 public class Program
 {
     public static void Main(string[] args)
@@ -17,7 +19,10 @@ public class Program
 
         var app = builder.Build();
 
+
         // Configure the HTTP request pipeline
+        app.UseRouting();
+        app.UseAuthorization();
         app.MapControllers();
         
         // Set the application URL to port 5001

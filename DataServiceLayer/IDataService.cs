@@ -9,13 +9,11 @@ namespace Assignment4
         IList<Product> GetProducts();
         Product GetProduct(int id);
         IList<Product> GetProductsByCategory(int categoryId);
-        IList<ProductSearchModel> GetProductsByName(string search);
-
+        IList<ProductSearchModel> GetProductByName(string search);
+        IList<ProductWithCategoryDto> GetProductByCategory(int categoryId);
         Category CreateCategory(string name, string description);
         bool UpdateCategory(int id, string name, string description);
         bool DeleteCategory(int id);
-
-        IList<ProductWithCategoryDto> GetProductByCategory(int categoryId);
         Order GetOrder(int orderId);
         IList<Order> GetOrders();
         IList<OrderDetails> GetOrderDetailsByOrderId(int orderId);
